@@ -16,6 +16,8 @@ class sanBong
 	 
 }; 
 
+// CHUC NANG 1 - LUC (Viet thang vao chuong trinh chính ) 
+
 //CHUC NANG 2- GIANG VU  
 
 void xoa_giangVu(void) 
@@ -55,7 +57,7 @@ void nhap_giangVu (class sanBong *a)
 			if ((a->SDT)[i] < '0' || (a->SDT)[i] > '9') check =1 ; 
 		}	
     }while ((strlen (a->SDT)!=10) || (check == 1)) ;
-	
+
 
 	while (1) 
 	{
@@ -75,14 +77,14 @@ void nhap_giangVu (class sanBong *a)
 
 	// tinh tong tien  
 	a-> Tong = (a-> Gia )*(a->Gio) ;
-	 
+
  
 } 
 
-void in_giangVu (class sanBong  *a,int i)
+void in_giangVu (class sanBong  *a)
 {
 	cout << "************************* " <<endl ;
-	cout << "SAN BONG THU " << i << ": "<<endl ;
+	cout << "MA SO CUA SAN BONG: " <<a-> maso << ": "<<endl ;
 	cout << "Thong tin nguoi quan ly la: "; puts (a->NQL);
 	cout << "Trang thai san: ";	if ((a->TrTh == 1) )cout << "DA CHO THUE"<<endl ; else cout << "DANG TRONG "<<endl ; 
 	cout <<  "Thong tin nguoi thue la: "; puts (a->SDT) ; 
@@ -91,71 +93,52 @@ void in_giangVu (class sanBong  *a,int i)
 	cout << "Tong tien cho thue la: "  << a-> Tong << " NGHIN VND."<<endl ; 
 } 
 
-// CHUC NANG  3  - . .. . 
+// CHUC NANG  3  - GIANG NGO  
 
-void TK_maso_ (class sanBong *a,int n)
+void TK_maso_giangNgo (int A,class sanBong *a,int n)
 {
 	int i,dem = 0 ;  
-	int A ; 
-	while (1) 
-	{
-    	cout << "Nhap maso:" << endl ; 		
-    	if (cin>> A ) break ;
-    	xoa_giangVu();		 
-	} 
+
 	cout<< "DANH SACH CAC SAN BONG CO MASO " << A <<" LA:" <<endl; 
 	for (i=0;i<n;++i)
 	{
 		if (A== (a+i)->maso)     
 		{
-			in_giangVu (&a[i],i+1); 
+			in_giangVu (&a[i]); 
 			dem ++ ; 
 		} 
 	} 
     if (dem == 0 ) cout << "KHONG TIM THAY SAN BONG NAO." << endl; 
 }  
 
-void TK_NQL_(class sanBong *a,int n)
+void TK_NQL_giangNgo(char A[40],class sanBong *a,int n)
 {
 	int  i,dem = 0 ;  
-	char A[40] ; 
-	do 
-	{
-    	cout << "Nhap ten nguoi quan ly:" <<endl ; 
-    	_flushall ();
-    	gets (A); 		
-	}while (strlen (A) == 0);
 
 	cout<< "DANH SACH CAC SAN BONG CO NGUOI QUAN LY " << A <<" LA:" <<endl; 
 	for (i=0;i<n;++i)
 	{
 		if (strcmp(A, (a+i)->NQL)==0)     
 		{
-			in_giangVu (&a[i],i+1); 
+			in_giangVu (&a[i]); 
 			dem ++ ; 
 		} 
 	} 
     if (dem == 0 ) cout << "KHONG TIM THAY SAN BONG NAO." << endl; 
 }  
 
-void TK_TrTh_ (class sanBong *a,int n)
+void TK_TrTh_giangNgo (int A, class sanBong *a,int n)
 {
 	int  i,dem = 0 ;  
-	int A ; 
-	while (1) 
-	{ 
-    	cout << "Nhap trang thai san bong (1.DA CHO THUE/0.DANG TRONG):" << endl ; 		
-    	if (cin>>A && (A==1 ||A==0) ) break ;
-    	xoa_giangVu();		 
-	} 
+
 	if (A==1)  	cout<< "DANH SACH CAC SAN BONG DA CHO THUE LA:" <<endl; 
 	else 	cout<< "DANH SACH CAC SAN BONG DANG TRONG LA:" <<endl;  
 	
 	for (i=0;i<n;++i)
 	{
-		if (A==a->TrTh)     
+		if (A==(a+i)->TrTh)     
 		{
-			in_giangVu (&a[i],i+1); 
+			in_giangVu (&a[i]); 
 			dem ++ ; 
 		} 
 	} 
@@ -163,47 +146,226 @@ void TK_TrTh_ (class sanBong *a,int n)
 }  
 
 
-void TK_SDT_  (class sanBong *a,int n)
+void TK_SDT_giangNgo (char A [36], class sanBong *a,int n)
 {
-	{
-	int  check,i,dem = 0 ;  
-	char A [36] ; 
-	do 
-    {
-        check = 0; 
-    	cout << "Nhap so dien thoai nguoi thue:" << endl ; 
-       	_flushall () ;
-     	gets(A);
-		for (i=0;i<10;i++)
-		{
-			if (A[i] < '0' || A[i] > '9') check =1 ; 
-	    }	
-    }while ((strlen (A)!=10) || (check == 1)) ;		 
+	
+	int  check,i,dem = 0 ;  		 
 
 	for (i=0;i<n;++i)
 	{
 		if (strcmp(A, (a+i)->SDT)==0)     
 		{
-			in_giangVu (&a[i],i+1); 
+			in_giangVu (&a[i]); 
 			dem ++ ; 
 		} 
 	} 
     if (dem == 0 ) cout << "KHONG TIM THAY SAN BONG NAO." << endl; 
 }
-}
 
-void TK_Gia_(class sanBong *a,int n) 
-{
-}
 
-void TK_Gio_(class sanBong *a,int n)
+void TK_Gia_giangNgo(float A , class sanBong *a,int n) 
 {
-} 
+	int  i,dem = 0 ;   
 
-void TK_Tong_ (class sanBong *a,int n)
+	for (i=0;i<n;++i)
+	{
+		if (A==(a+i)->Gia)     
+		{
+			in_giangVu (&a[i]); 
+			dem ++ ; 
+		} 
+	} 
+    if (dem == 0 ) cout << "KHONG TIM THAY SAN BONG NAO." << endl; 
+}  
+ 
+
+void TK_Gio_giangNgo(float A , class sanBong *a,int n)
 {
+	int  i,dem = 0 ;   
 	
+	for (i=0;i<n;++i)
+	{
+		if (A==(a+i)->Gio)     
+		{
+			in_giangVu (&a[i]); 
+			dem ++ ; 
+		} 
+	} 
+    if (dem == 0 ) cout << "KHONG TIM THAY SAN BONG NAO." << endl; 
+}  
+ 
+
+void TK_Tong_giangNgo (float A, class sanBong *a,int n)
+{
+	int  i,dem = 0 ;  
+	
+	for (i=0;i<n;++i)
+	{
+		if (A==(a+i)->Tong)     
+		{
+			in_giangVu (&a[i]); 
+			dem ++ ; 
+		} 
+	} 
+    if (dem == 0 ) cout << "KHONG TIM THAY SAN BONG NAO." << endl; 
+}  
+
+// CHUC NANG 4 - 
+int choice_khoi (void)
+{
+	_flushall() ;
+	int a; 
+    while (1)
+	{
+		cout << "MAX = 1/ MIN = 0) " << endl ;
+		if (cin >> a&& ( a==0 || a ==1) && cin.peek() == '\n') break ; 
+		xoa_giangVu(); 
+	} 
+	return a ; 
+	
+}
+
+int choice2_khoi(void)
+{
+	_flushall() ;
+	int a; 
+    while (1)
+	{
+		cout << "be -> lon  = 1/ lon -> be = 0) " << endl ;
+		if (cin >> a&& ( a==0 || a ==1) && cin.peek() == '\n') break ; 
+		xoa_giangVu(); 
+	} 
+	return a ; 
+	
+}
+
+
+float timMax_khoi(float *a,int n)
+{
+	int i;
+	float max = *a; 
+	for  (i=1;i<n;i++)
+	{
+		if (*(a+i)>max) max = *(a+i); 
+	}
+	return max ;  
 } 
+
+float timMin_khoi (float *a,int n)
+{
+	int i;
+	float min = *a ; 
+	for  (i=1;i<n;i++)
+	{
+		if (*(a+i)< min ) min = *(a+i); 
+	}
+	return min ;  
+} 
+
+int  timMax_khoi(int *a,int n)
+{
+	int i;
+	float max = *a; 
+	for  (i=1;i<n;i++)
+	{
+		if (*(a+i)>max) max = *(a+i); 
+	}
+	return max ;  
+} 
+
+int timMin_khoi (int *a,int n)
+{
+	int i;
+	float min = *a ; 
+	for  (i=1;i<n;i++)
+	{
+		if (*(a+i)< min ) min = *(a+i); 
+	}
+	return min ;  
+} 
+
+// CHUC NANG 5 -  
+
+void sapxep1_tu(class sanBong *a, int n, int X)
+{
+    // Bubble Sort, nho toi lon
+    int i, j;
+    float tam;
+
+    for (i = 0; i < n-1; i++)
+    {
+        for (j = 0; j < n-1-i; j++)
+        {
+            float A, B;
+
+            if (X == 1)
+            {
+                A = (a+j)->Gia;
+                B = (a+j+1)->Gia;
+            }
+            else if (X == 2)
+            {
+                A = (a+j)->Gio;
+                B = (a+j+1)->Gio;
+            }
+            else if (X == 3)
+            {
+                A = (a+j)->Tong;
+                B = (a+j+1)->Tong;
+            }
+            
+            else if (X == 4)
+            {
+                A = (a+j)->maso;
+                B = (a+j+1)->maso;
+            }            
+
+            if (A > B)
+            {
+                sanBong temp = *(a+j);
+                *(a+j) = *(a+j+1);
+                *(a+j+1) = temp;
+            }
+        }
+    }
+}
+
+void sapxep2_tu(class sanBong *a, int n, int X)
+{
+    // Bubble Sort, lon toi nho
+    int i, j;
+    float A, B;
+
+    for (i = 0; i < n-1; i++)
+    {
+        for (j = 0; j < n-1-i; j++)
+        {
+            if (X == 1)
+            {
+                A = (a+j)->Gia;
+                B = (a+j+1)->Gia;
+            }
+            else if (X == 2)
+            {
+                A = (a+j)->Gio;
+                B = (a+j+1)->Gio;
+            }
+            else if (X == 4)
+            {
+                A = (a+j)->maso;
+                B = (a+j+1)->maso;
+            }    
+
+            if (A < B)
+            {
+                sanBong tam = *(a+j);
+                *(a+j) = *(a+j+1);
+                *(a+j+1) = tam;
+            }
+        }
+    }
+}
+
 // CHUONG TRINH CHINH  
 
 
@@ -211,8 +373,9 @@ void TK_Tong_ (class sanBong *a,int n)
 int main ()
 {
 	int i,I= 0 ,dem=0; 
-	int n ;
-	int menu ; 
+	int n ,K=0,old;
+	int menu ;
+	class sanBong *p ; 
 	// MENU 
 	menu   :
 	system("cls"); 
@@ -220,8 +383,8 @@ int main ()
 	cout << "CHON CHUC NANG :" << endl ;  
 	cout << "1. Nhap n." << endl; 
 	cout << "2. Nhap du lieu san bong." << endl; 
-	cout << "3. ." << endl;
-	cout << "4. Tim kiem " << endl;
+	cout << "3. Tim kiem theo thong so." << endl;
+	cout << "4. Tim Min/Max. " << endl;
 	cout << "5. Sap xep va in." << endl;
 	cout << "6. Thoat chuong trinh." << endl;
 
@@ -233,60 +396,78 @@ int main ()
 				++dem ;
 				break; 
 			}
-			xoa_giangVu (); 
+			xoa_giangVu ();
 		} 
 
 	switch (menu) 
 	{
-		case 1:  
-		
-		while (1)
+		// CHUC NANG 1 - LUC  
+		case 1 :
 		{
-			cout << "Nhap n (1-20):" ; 
-			if (cin>>n &&(n>=1&&n<=20 )) break;
-			xoa_giangVu ();
-		} 
-     	class sanBong *p ;
-     	p = new sanBong [n];
-     	if (p == NULL) 
-    	cout <<"Cap phat bo nho khong thanh cong";
-    	 
-		goto menu ;
-		
-		case 2 :
-			I++; 
-			(p+I-1)->maso = I ;   
+			
+			class sanBong *q = new sanBong [20];			
+			if (K)
+			{
+				for (i=0;i<n;i++)
+				{
+					old = n; 
+					q[i] = p [i]; 
+				} 
+				
+			} 			                
+			    while (1)
+				{
+					cout << "Nhap n (1-20):";
+					if (cin >> n && n >= 1 && n <= 20 && cin.peek() == '\n') break;
+					xoa_giangVu();
+				}				
+		        p = new sanBong [n];
+		        if (p==NULL)
+				{
+					cout <<"Cap phat khong thanh cong" ;
+					delete (p) ;
+				} 
+				else 
+				{
+					if (K) 					
+					{
+						if (old > n ) I = n ; 
+						int soLuong = (old < n) ? old : n;
+						for (int i = 0; i < soLuong; i++)
+					{
+						p[i] = q[i];
+					}	 
+				    } 
+		        }
+			delete (q); 
+			K=1 ; 
+			goto menu;
+        
+	    }
+		case 2 : 
+			(p+I)->maso = I+1;   
 			if (I < n)
 			{
-				cout << "Nhap du lieu cho san bong thu " << I  <<" :"<<endl;
-		       	nhap_giangVu (&p[I-1]) ;
-				cout << "Da nhap du lieu cua san bong thu " << I ;
+				cout << "Nhap du lieu cho san bong thu " << I+1 <<" :"<<endl;
+		       	nhap_giangVu (&p[I]) ;
+				cout << "Da nhap du lieu cua san bong thu " << I+1 ;
 				getch (); 
+				I++; 
+			
 			} 
-			else if (I==n){
-				cout << "Nhap du lieu cho san bong thu " << I  <<" :"<<endl;
-		       	nhap_giangVu (&p[I-1]) ;
-				cout << "Da nhap du lieu cua san bong thu " << I <<endl;
-				getch (); 
-				cout <<"DANH SACH DA DAY, CHUAN BI IN DANH SACH" << endl ;
-				getch (); 
-				for (i=0;i<n;i++)
-				{
-					in_giangVu (&p[i],i+1); 
-				} 
-				getch (); 
-			} 
-			else 
+			if (n == I ) 
 			{
 				cout <<"DA NHAP DAY DANH SACH." << endl ; 
-				for (i=0;i<n;i++)
+				for (i=0;i<(I);i++)
 				{
-					in_giangVu (&p[i],i+1); 
+					in_giangVu (&p[i]); 
 				} 
 				getch (); 
+				
 			} 
 			
-			
+
+  			
 		goto menu ;
 		
 		case 3 :
@@ -295,6 +476,7 @@ int main ()
 			menu3 :  
 			system("cls");
 			cout << "CHON THONG SO DE TIM KIEM: " << endl ;
+			cout << "0. Quay lai." <<endl;
 			cout << "1. Theo ma so san." <<endl;
 			cout << "2. Theo ten nguoi quan ly."<<endl  ;
 			cout << "3. Theo trang thai san." <<endl ; 
@@ -305,58 +487,226 @@ int main ()
 		
 			while (1)
 			{
-				if (cin>>menu3) break;
+				if ((cin>>menu3)&&(menu3>=0 &&menu3<=7)&& cin.peek() == '\n') break;
 				xoa_giangVu ();
 			} 
 		
 			switch (menu3)
 			{
 				case 1 :
-					TK_maso_(p,n);
+					int A; 
+					while (1) 
+                 	{
+                 		cout << "Nhap maso:" << endl ; 	
+						 if (cin>> A ) break ;
+						 xoa_giangVu();		 
+					} 
+					TK_maso_giangNgo(A,p,I);
 					break; 
 				case 2 :
-					TK_NQL_(p,n);
+					char B[40]; 
+					do 
+					{
+						cout << "Nhap ten nguoi quan ly:" <<endl ; 
+						_flushall ();
+						gets (B); 		
+					}while (strlen (B) == 0);
+					TK_NQL_giangNgo(B,p,I);
 					break;
 		        case 3: 
-		            TK_TrTh_(p,n);
+		            int C; 
+		         	while (1) 
+					 {
+					 	cout << "Nhap trang thai san bong (1.DA CHO THUE/0.DANG TRONG):" << endl ; 		
+						 if (cin>>C && (C==1 ||C==0) ) break ;
+						 xoa_giangVu();		 
+				     } 
+		             TK_TrTh_giangNgo(C,p,I);
 				    break; 
 				case 4 : 
-				    TK_SDT_(p,n);
+				    char D[36] ;
+				    int check;
+				   	do 
+					{
+						int i; 
+						check = 0; 
+						cout << "Nhap so dien thoai nguoi thue:" << endl ; 
+						_flushall () ;
+						gets(D);
+						for (i=0;i<10;i++)
+						{
+							if (D[i] < '0' || D[i] > '9') check =1 ; 
+						}	 
+					}while ((strlen (D)!=10) || (check == 1)) ;
+				    TK_SDT_giangNgo(D,p,I);
 				    break;
 				case 5 : 
-				    TK_Gia_(p,n);
+				    float E ; 
+			    	while (1)
+					{
+						cout << "Nhap gia tien cho thue san:" << endl ; 		
+						if (cin>>E ) break ;
+						xoa_giangVu();		 
+					} 
+				    TK_Gia_giangNgo(E,p,I);
 				    break;
 				case 6 : 
-				    TK_Gio_(p,n);
+				    float F; 				        
+			        	while (1)
+						{
+							cout << "Nhap so gio cho thue san:" << endl ; 		
+							if (cin>>F ) break ;
+							xoa_giangVu();
+						} 
+				    TK_Gio_giangNgo(F,p,I);
 				    break;
 				case 7 :  
-				    TK_Tong_(p,n);
-				    goto menu;
+				    float G; 
+				        while (1) 
+						{
+							cout << "Nhap tong tien cho thue san:" << endl ; 		
+							if (cin>>G ) break ;
+							xoa_giangVu();
+						}
+						TK_Tong_giangNgo(G,p,I);
+				    break ;
 				default :
-				goto menu3; 
+				goto menu; 
 			} 	
 		getch(); 
 		goto menu ;
 		
-		case 4 : 
+		case 4 :
+		{
 		
+			int menu4;
+			menu4 :
+			system("cls");			 
+			cout << "CHON THONG SO: " << endl ;
+			cout << "0.Quay lai." << endl ; 			
+			cout << "1.Theo gia cho thue." << endl ;
+			cout << "2.Theo so gio cho thue." << endl ; 
+			cout << "3.Theo tong tien cho thue." << endl ; 	
+			cout << "4.Theo ma so cua san ." << endl ; 	
+			
+			if (I==1) 
+			{
+				system ("cls"); 
+				in_giangVu (p);
+				getch ();
+				goto menu ; 				
+			}
+
+			
+			while (1)
+			{
+				if ((cin>>menu4)&&(menu4 <=4 && menu4 >=0)&& cin.peek() == '\n') break;
+				xoa_giangVu ();
+			}
 		
-		goto menu ; 
-		
+			switch (menu4)
+			{
+				case 1:
+					{
+					float *N = new float [I]; 
+					for (i=0;i<I;i++)
+					{
+						N[i] = (p+i)->Gia ;
+					} 
+					if (choice_khoi ())	TK_Gia_giangNgo (timMax_khoi(N,I),p,I);  
+				    else TK_Gia_giangNgo (timMin_khoi(N,I),p,I); 
+				    delete (N); 
+				    break; 
+			     	} 
+				case 2:
+					{
+					float *N = new float [I]; 
+					for (i=0;i<I;i++)
+					{
+						N[i] = (p+i)->Gio ;
+					} 					
+					if (choice_khoi ()) TK_Gio_giangNgo (timMax_khoi(N,I) ,p,I) ;
+				    else TK_Gio_giangNgo (timMin_khoi (N,I),p,I) ;
+				    delete (N); 
+				    break; 
+				    }
+				case 3:
+				    {				    
+		    	 	  	float *N = new float [I]; 
+		     			for (i=0;i<I;i++)
+		     			{
+		     				N[i] = (p+i)->Tong ;
+		     			} 
+		      			if (choice_khoi ()) TK_Tong_giangNgo (timMax_khoi(N,I),p,I); 
+		     		    else TK_Tong_giangNgo (timMin_khoi(N,I),p,I); 
+		     		    delete (N); 
+		    		    break;
+		     		    }
+				case 4  :
+					{
+			            int *N = new int [I]; 
+		     			for (i=0;i<I;i++)
+		     			{
+		     				N[i] = (p+i)->maso ;
+		     			} 
+		      			if (choice_khoi ()) TK_maso_giangNgo (timMax_khoi(N,I),p,I); 
+		     		    else TK_maso_giangNgo (timMin_khoi(N,I),p,I); 
+		     		    delete (N); 
+		    		    break;
+		     								
+				    } 
+	    }
+	    getch ();		    
+	    goto menu ; 	    
 		case 5 :
+		{	
+			int menu5 ; 
+			menu5 :  
+			system("cls");
+			cout << "CHON THONG SO CAN SAP XEP: " << endl ;
+			cout << "0. Quay lai." <<endl;
+			cout << "1. Theo gia cho thue." << endl ;
+			cout << "2. Theo so gio cho thue." << endl ; 
+			cout << "3. Theo tong tien cho thue." << endl ; 
+			cout << "4.Theo ma so cua san ." << endl ;
+	
+			while (1)
+			{
+				if ((cin>>menu5)&&(menu5 <=4 && menu5 >=0)&& cin.peek() == '\n') break;
+				xoa_giangVu ();
+			}
 			
-			
-		goto menu ;
-		
+			if (menu5 == 0) goto menu; 
+			// sap xep  
+			if (choice2_khoi()) sapxep1_tu (p,I,menu5) ;
+			else sapxep2_tu (p,I,menu5); 
+            
+            // in DS
+			cout <<  "DANH SACH SAU KHI XEP:" << endl; 
+				for (i=0;i<I;i++)
+				{
+					in_giangVu (&p[i]); 
+				}
+			if (I== 0) cout <<"Khong co san bong nao!"; 
+        
+		getch ();		    
+		goto menu ; 
+	    }
 		case 6 : 
+		{
+		    int menu6; 
+		    while (1)
+			{
+		    	cout << "XAC NHAN THOAT KHOI CHUONG TRINH (SE XOA HET DU LIEU DA NHAP): " << endl ;
+	 	    	cout << "0. Quay lai." <<endl;
+		    	cout << "1. Thoat ." << endl ;
+				if (cin >> menu6&& ( menu6==0 || menu6 ==1) && cin.peek() == '\n') break ; 
+				xoa_giangVu(); 
+		    }
+		    if (menu6==0) goto menu; 
 		delete (p); 
 		return 0 ;  
-		
-		default :
-		goto menu ; 
+	    }
 	}
-	// chuc nang 1  
-
-	
-	// chuc nang 2 
+}
 } 
